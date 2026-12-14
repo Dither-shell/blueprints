@@ -20,22 +20,39 @@ ROOT = Path(__file__).resolve().parent.parent
 # variant and toggles. Types: bool, int:min:max, enum:a|b, text:max, file.
 FIELDS = {
     "dial": {"face": "enum:dither|minimal|numerals|orbit"},
-    "pixel": {"clockFont": "enum:slim|clean|pixel", "clockTone": "enum:duo|soft|accent|light"},
+    "pixel": {
+        "clockFont": "enum:slim|clean|pixel",
+        "clockTone": "enum:duo|soft|accent|light",
+    },
     "profile": {"profileStyle": "enum:silk|contours|aurora"},
     "globe": {"globeInk": "enum:accent|light"},
     "lyrics": {"textOnly": "bool", "lyricStyle": "enum:dither|pixel"},
     "image": {
-        "source": "file", "outline": "int:0:12", "dithered": "bool",
-        "ink": "enum:light|accent", "rim": "enum:none|glass|tint|dither",
-        "tilt": "int:-15:15", "corner": "int:0:60",
-        "shadow": "bool", "flip": "bool", "look": "enum:photo|dither|mono",
-        "fit": "enum:crop|fit", "frame": "bool", "caption": "text:40",
+        "source": "file",
+        "outline": "int:0:12",
+        "dithered": "bool",
+        "ink": "enum:light|accent",
+        "rim": "enum:none|glass|tint|dither",
+        "tilt": "int:-15:15",
+        "corner": "int:0:60",
+        "shadow": "bool",
+        "flip": "bool",
+        "look": "enum:photo|dither|mono",
+        "fit": "enum:crop|fit",
+        "frame": "bool",
+        "caption": "text:40",
     },
     "sticker": {
-        "source": "file", "outline": "int:0:12", "dithered": "bool",
-        "ink": "enum:light|accent", "rim": "enum:none|glass|tint|dither",
-        "tilt": "int:-15:15", "corner": "int:0:60",
-        "shadow": "bool", "flip": "bool", "look": "enum:photo|mono",
+        "source": "file",
+        "outline": "int:0:12",
+        "dithered": "bool",
+        "ink": "enum:light|accent",
+        "rim": "enum:none|glass|tint|dither",
+        "tilt": "int:-15:15",
+        "corner": "int:0:60",
+        "shadow": "bool",
+        "flip": "bool",
+        "look": "enum:photo|mono",
     },
 }
 
@@ -68,8 +85,9 @@ def main() -> int:
         print(__doc__.strip(), file=sys.stderr)
         return 2
     shell = Path(sys.argv[1]).resolve()
-    raw = subprocess.run(["node", "-e", JS, str(shell)], check=True,
-                         capture_output=True, text=True).stdout
+    raw = subprocess.run(
+        ["node", "-e", JS, str(shell)], check=True, capture_output=True, text=True
+    ).stdout
     data = json.loads(raw)
     for kind in data["kinds"]:
         kind["fields"] = FIELDS.get(kind["id"], {})

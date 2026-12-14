@@ -31,17 +31,55 @@ class Blueprint(unittest.TestCase):
         (self.bp / "pictures").mkdir(parents=True)
         Image.new("RGB", (1280, 720), (40, 20, 30)).save(self.bp / "wallpaper.png")
         Image.new("RGB", (1280, 720), (10, 10, 10)).save(self.bp / "preview.png")
-        Image.new("RGBA", (64, 64), (255, 0, 0, 128)).save(self.bp / "pictures" / "cat.png")
+        Image.new("RGBA", (64, 64), (255, 0, 0, 128)).save(
+            self.bp / "pictures" / "cat.png"
+        )
         ref = {"w": 1874, "h": 933}
-        self.meta = {"schema": 1, "id": "test-desk", "name": "Test desk",
-                     "description": "A small desk.", "tags": ["test"], "minArctic": "0.1.0", "ref": ref}
-        self.layout = {"schema": 1, "ref": ref, "widgets": [
-            {"id": "pixel", "kind": "pixel", "x": 0, "y": 0, "scale": 1, "opacity": 1},
-            {"id": "weather", "kind": "weather", "x": 1, "y": 0, "scale": 1, "opacity": 1,
-             "variant": "wide", "sky": True},
-            {"id": "sticker-cat", "kind": "sticker", "x": 1, "y": 1, "scale": 0.8, "opacity": 1,
-             "source": "pictures/cat.png", "tilt": 8, "shadow": True, "look": "photo"},
-        ]}
+        self.meta = {
+            "schema": 1,
+            "id": "test-desk",
+            "name": "Test desk",
+            "description": "A small desk.",
+            "tags": ["test"],
+            "minArctic": "0.1.0",
+            "ref": ref,
+        }
+        self.layout = {
+            "schema": 1,
+            "ref": ref,
+            "widgets": [
+                {
+                    "id": "pixel",
+                    "kind": "pixel",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "opacity": 1,
+                },
+                {
+                    "id": "weather",
+                    "kind": "weather",
+                    "x": 1,
+                    "y": 0,
+                    "scale": 1,
+                    "opacity": 1,
+                    "variant": "wide",
+                    "sky": True,
+                },
+                {
+                    "id": "sticker-cat",
+                    "kind": "sticker",
+                    "x": 1,
+                    "y": 1,
+                    "scale": 0.8,
+                    "opacity": 1,
+                    "source": "pictures/cat.png",
+                    "tilt": 8,
+                    "shadow": True,
+                    "look": "photo",
+                },
+            ],
+        }
         self.look = {"appearance": {"accent": "mint"}, "frame": {"thickness": 5}}
         self.write()
 
@@ -60,7 +98,9 @@ class Blueprint(unittest.TestCase):
 
     def assertFails(self, needle):
         found = self.problems()
-        self.assertTrue(any(needle in p for p in found), f"expected {needle!r} in {found}")
+        self.assertTrue(
+            any(needle in p for p in found), f"expected {needle!r} in {found}"
+        )
 
     # ---- the baseline is clean -------------------------------------------
     def test_valid(self):
@@ -109,14 +149,19 @@ class Blueprint(unittest.TestCase):
 
     def test_png_text_chunk(self):
         from PIL import PngImagePlugin
+
         info = PngImagePlugin.PngInfo()
         info.add_text("Comment", "hello")
         Image.new("RGBA", (64, 64)).save(self.bp / "pictures" / "cat.png", pnginfo=info)
         self.assertFails("hidden metadata")
 
     def test_animated_rejected(self):
-        frames = [Image.new("RGBA", (64, 64), c) for c in ((255, 0, 0, 255), (0, 255, 0, 255))]
-        frames[0].save(self.bp / "pictures" / "cat.png", save_all=True, append_images=frames[1:])
+        frames = [
+            Image.new("RGBA", (64, 64), c) for c in ((255, 0, 0, 255), (0, 255, 0, 255))
+        ]
+        frames[0].save(
+            self.bp / "pictures" / "cat.png", save_all=True, append_images=frames[1:]
+        )
         self.assertFails("is animated")
 
     def test_small_wallpaper(self):
@@ -131,16 +176,48 @@ class Blueprint(unittest.TestCase):
     @unittest.skipUnless(FFMPEG, "ffmpeg not installed")
     def test_video_with_audio(self):
         (self.bp / "wallpaper.png").unlink()
-        subprocess.run([FFMPEG, "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=320x240:d=1",
-                        "-f", "lavfi", "-i", "anullsrc", "-shortest", "-c:v", "libx264", "-c:a", "aac",
-                        str(self.bp / "wallpaper.mp4")], check=True)
+        subprocess.run(
+            [
+                FFMPEG,
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=c=black:s=320x240:d=1",
+                "-f",
+                "lavfi",
+                "-i",
+                "anullsrc",
+                "-shortest",
+                "-c:v",
+                "libx264",
+                "-c:a",
+                "aac",
+                str(self.bp / "wallpaper.mp4"),
+            ],
+            check=True,
+        )
         self.assertFails("has an audio track")
 
     @unittest.skipUnless(FFMPEG, "ffmpeg not installed")
     def test_video_ok(self):
         (self.bp / "wallpaper.png").unlink()
-        subprocess.run([FFMPEG, "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=320x240:d=1",
-                        "-c:v", "libx264", str(self.bp / "wallpaper.mp4")], check=True)
+        subprocess.run(
+            [
+                FFMPEG,
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=c=black:s=320x240:d=1",
+                "-c:v",
+                "libx264",
+                str(self.bp / "wallpaper.mp4"),
+            ],
+            check=True,
+        )
         self.assertEqual(self.problems(), [])
 
     # ---- JSON ------------------------------------------------------------
@@ -172,7 +249,9 @@ class Blueprint(unittest.TestCase):
         self.assertFails("must match the folder name")
 
     def test_unknown_widget(self):
-        self.layout["widgets"].append({"id": "shell", "kind": "shell", "x": 0, "y": 0, "scale": 1, "opacity": 1})
+        self.layout["widgets"].append(
+            {"id": "shell", "kind": "shell", "x": 0, "y": 0, "scale": 1, "opacity": 1}
+        )
         self.write()
         self.assertFails("isn't a widget Arctic has")
 
@@ -252,16 +331,43 @@ class Scope(unittest.TestCase):
         return [p.message for p in r.problems]
 
     def test_own_folder(self):
-        self.assertEqual(self.check("blueprints/a-desk/layout.json", "blueprints/a-desk/pictures/x.png"), [])
+        self.assertEqual(
+            self.check(
+                "blueprints/a-desk/layout.json", "blueprints/a-desk/pictures/x.png"
+            ),
+            [],
+        )
 
     def test_workflow_touched(self):
-        self.assertTrue(any("outside" in m for m in self.check("blueprints/a-desk/layout.json", ".github/workflows/x.yml")))
+        self.assertTrue(
+            any(
+                "outside" in m
+                for m in self.check(
+                    "blueprints/a-desk/layout.json", ".github/workflows/x.yml"
+                )
+            )
+        )
 
-    def test_tools_touched(self):
-        self.assertTrue(self.check("tools/validate.py"))
+    def test_tools_only(self):
+        self.assertEqual(self.check("tools/validate.py", "AGENTS.md"), [])
+
+    def test_tools_with_blueprint(self):
+        self.assertTrue(
+            any(
+                "outside" in m
+                for m in self.check(
+                    "blueprints/a-desk/layout.json", "tools/validate.py"
+                )
+            )
+        )
 
     def test_two_blueprints(self):
-        self.assertTrue(any("touches 2 blueprints" in m for m in self.check("blueprints/a/x.json", "blueprints/b/x.json")))
+        self.assertTrue(
+            any(
+                "touches 2 blueprints" in m
+                for m in self.check("blueprints/a/x.json", "blueprints/b/x.json")
+            )
+        )
 
 
 class Repo(unittest.TestCase):

@@ -43,22 +43,27 @@ def build(authors: dict) -> dict:
         files = {}
         for f in sorted(bp.rglob("*")):
             if f.is_file():
-                files[f.relative_to(bp).as_posix()] = {"sha256": sha256(f), "size": f.stat().st_size}
+                files[f.relative_to(bp).as_posix()] = {
+                    "sha256": sha256(f),
+                    "size": f.stat().st_size,
+                }
         wallpaper = next(name for name in files if name.startswith("wallpaper."))
         kinds = [w["kind"] for w in layout["widgets"]]
-        entries.append({
-            "id": meta["id"],
-            "name": meta["name"],
-            "description": meta["description"],
-            "tags": meta.get("tags", []),
-            "minArctic": meta["minArctic"],
-            "ref": meta["ref"],
-            "author": authors.get(meta["id"]),
-            "video": wallpaper.endswith((".mp4", ".webm")),
-            "widgets": len(kinds),
-            "stickers": sum(k in ("sticker", "image") for k in kinds),
-            "files": files,
-        })
+        entries.append(
+            {
+                "id": meta["id"],
+                "name": meta["name"],
+                "description": meta["description"],
+                "tags": meta.get("tags", []),
+                "minArctic": meta["minArctic"],
+                "ref": meta["ref"],
+                "author": authors.get(meta["id"]),
+                "video": wallpaper.endswith((".mp4", ".webm")),
+                "widgets": len(kinds),
+                "stickers": sum(k in ("sticker", "image") for k in kinds),
+                "files": files,
+            }
+        )
     return {"format": FORMAT, "blueprints": entries}
 
 
@@ -66,8 +71,20 @@ def sign(data: bytes, key: Path) -> bytes:
     with tempfile.NamedTemporaryFile() as msg:
         msg.write(data)
         msg.flush()
-        raw = subprocess.run(["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(key), "-in", msg.name],
-                             check=True, capture_output=True).stdout
+        raw = subprocess.run(
+            [
+                "openssl",
+                "pkeyutl",
+                "-sign",
+                "-rawin",
+                "-inkey",
+                str(key),
+                "-in",
+                msg.name,
+            ],
+            check=True,
+            capture_output=True,
+        ).stdout
     return base64.b64encode(raw) + b"\n"
 
 
@@ -77,13 +94,29 @@ def verify(data: bytes, sig_b64: bytes, pub: Path) -> bool:
         msg.flush()
         sig.write(base64.b64decode(sig_b64.strip(), validate=True))
         sig.flush()
-        res = subprocess.run(["openssl", "pkeyutl", "-verify", "-rawin", "-pubin", "-inkey", str(pub),
-                              "-in", msg.name, "-sigfile", sig.name], capture_output=True)
+        res = subprocess.run(
+            [
+                "openssl",
+                "pkeyutl",
+                "-verify",
+                "-rawin",
+                "-pubin",
+                "-inkey",
+                str(pub),
+                "-in",
+                msg.name,
+                "-sigfile",
+                sig.name,
+            ],
+            capture_output=True,
+        )
     return res.returncode == 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--authors", type=Path)
     ap.add_argument("--out", type=Path, default=ROOT / "dist")
     ap.add_argument("--key", type=Path)
@@ -97,14 +130,20 @@ def main() -> int:
         print("signature ok" if ok else "signature INVALID")
         return 0 if ok else 1
 
-    authors = json.loads(args.authors.read_text()) if args.authors and args.authors.exists() else {}
+    authors = (
+        json.loads(args.authors.read_text())
+        if args.authors and args.authors.exists()
+        else {}
+    )
     index = build(authors)
     data = (json.dumps(index, indent=2, ensure_ascii=False) + "\n").encode()
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "index.json").write_bytes(data)
     if args.key:
         (args.out / "index.json.sig").write_bytes(sign(data, args.key))
-    print(f"index: {len(index['blueprints'])} blueprint(s){', signed' if args.key else ''} -> {args.out}")
+    print(
+        f"index: {len(index['blueprints'])} blueprint(s){', signed' if args.key else ''} -> {args.out}"
+    )
     return 0
 
 

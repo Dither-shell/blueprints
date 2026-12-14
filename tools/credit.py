@@ -23,12 +23,23 @@ def all_blueprints() -> list[str]:
     bp_root = Path(__file__).resolve().parent.parent / "blueprints"
     if not bp_root.is_dir():
         return []
-    return sorted(p.name for p in bp_root.iterdir() if p.is_dir() and not p.name.startswith("."))
+    return sorted(
+        p.name for p in bp_root.iterdir() if p.is_dir() and not p.name.startswith(".")
+    )
 
 
 def added_commit(bp_id: str) -> str | None:
     out = subprocess.run(
-        ["git", "log", "--diff-filter=A", "--format=%H", "-n", "1", "--", f"blueprints/{bp_id}/blueprint.json"],
+        [
+            "git",
+            "log",
+            "--diff-filter=A",
+            "--format=%H",
+            "-n",
+            "1",
+            "--",
+            f"blueprints/{bp_id}/blueprint.json",
+        ],
         check=True,
         capture_output=True,
         text=True,
@@ -78,7 +89,11 @@ def main() -> int:
     repo = sys.argv[2]
     sha = sys.argv[3]
 
-    authors = json.loads(authors_path.read_text(encoding="utf-8")) if authors_path.exists() else {}
+    authors = (
+        json.loads(authors_path.read_text(encoding="utf-8"))
+        if authors_path.exists()
+        else {}
+    )
     new_ids = [bp_id for bp_id in all_blueprints() if bp_id not in authors]
     if not new_ids:
         print("credit: no new blueprints to credit")
@@ -88,12 +103,17 @@ def main() -> int:
         commit_sha = added_commit(bp_id) or sha
         author = pr_author(repo, commit_sha)
         if not author:
-            print(f"credit: could not resolve GitHub author for {bp_id} ({commit_sha})", file=sys.stderr)
+            print(
+                f"credit: could not resolve GitHub author for {bp_id} ({commit_sha})",
+                file=sys.stderr,
+            )
             return 1
         authors[bp_id] = author
         print(f"credit: {bp_id} -> @{author['login']} ({author['id']})")
 
-    authors_path.write_text(json.dumps(authors, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    authors_path.write_text(
+        json.dumps(authors, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     return 0
 
 
