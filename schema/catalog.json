@@ -1,0 +1,222 @@
+{
+  "kinds": [
+    {
+      "id": "dial",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {
+        "face": "enum:dither|minimal|numerals|orbit"
+      }
+    },
+    {
+      "id": "pixel",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "date",
+      "multi": false,
+      "variants": [
+        "day",
+        "strip",
+        "week"
+      ],
+      "toggles": [
+        "dither",
+        "bar"
+      ],
+      "fields": {}
+    },
+    {
+      "id": "lyrics",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {
+        "textOnly": "bool",
+        "lyricStyle": "enum:dither|pixel"
+      }
+    },
+    {
+      "id": "music",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "cover",
+      "multi": false,
+      "variants": [
+        "art",
+        "strip",
+        "poster"
+      ],
+      "toggles": [
+        "caption",
+        "controls"
+      ],
+      "fields": {}
+    },
+    {
+      "id": "weather",
+      "multi": false,
+      "variants": [
+        "forecast",
+        "wide",
+        "split",
+        "compact"
+      ],
+      "toggles": [
+        "sky"
+      ],
+      "fields": {}
+    },
+    {
+      "id": "calendar",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "cpu",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "ram",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "disk",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "note",
+      "multi": true,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "todo",
+      "multi": true,
+      "variants": [
+        "list",
+        "glance",
+        "compact"
+      ],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "timer",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "prompt",
+      "multi": false,
+      "variants": [],
+      "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "image",
+      "multi": true,
+      "variants": [],
+      "toggles": [],
+      "fields": {
+        "source": "file",
+        "outline": "int:0:12",
+        "dithered": "bool",
+        "ink": "enum:light|accent",
+        "tilt": "int:-15:15",
+        "corner": "int:0:60",
+        "shadow": "bool",
+        "flip": "bool",
+        "look": "enum:photo|dither|mono",
+        "fit": "enum:crop|fit",
+        "frame": "bool",
+        "caption": "text:40"
+      }
+    },
+    {
+      "id": "sticker",
+      "multi": true,
+      "variants": [],
+      "toggles": [],
+      "fields": {
+        "source": "file",
+        "outline": "int:0:12",
+        "dithered": "bool",
+        "ink": "enum:light|accent",
+        "tilt": "int:-15:15",
+        "corner": "int:0:60",
+        "shadow": "bool",
+        "flip": "bool",
+        "look": "enum:photo|mono"
+      }
+    }
+  ],
+  "look": {
+    "appearance": {
+      "accent": "accent",
+      "wallpaperColors": "b"
+    },
+    "frame": {
+      "enabled": "b",
+      "thickness": "n:0:24",
+      "radius": "n:0:40",
+      "shadow": "b"
+    },
+    "notch": {
+      "reserve": "b",
+      "clock24": "b",
+      "seconds": "b",
+      "motionTrail": "b"
+    },
+    "panel": {
+      "openDelay": "n:0:1000",
+      "closeDelay": "n:0:1000",
+      "bounce": "n:0:1",
+      "weather": "b",
+      "media": "b",
+      "system": "b"
+    },
+    "dock": {
+      "enabled": "b",
+      "autoHide": "b",
+      "previews": "b",
+      "media": "b"
+    },
+    "osd": {
+      "enabled": "b",
+      "fullscreen": "b"
+    },
+    "sidebar": {
+      "enabled": "b",
+      "width": "n:40:96"
+    }
+  },
+  "accents": [
+    "sand",
+    "frost",
+    "mint",
+    "rose"
+  ]
+}

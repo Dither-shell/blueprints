@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "ref": {
+    "w": 1874,
+    "h": 933
+  },
+  "widgets": [
+    {
+      "id": "pixel",
+      "kind": "pixel",
+      "x": 0,
+      "y": 0.18074,
+      "scale": 0.9,
+      "opacity": 1
+    },
+    {
+      "id": "dial",
+      "kind": "dial",
+      "x": 0,
+      "y": 0.41314,
+      "scale": 0.5375,
+      "opacity": 1,
+      "face": "dither"
+    },
+    {
+      "id": "date",
+      "kind": "date",
+      "x": 0.11046,
+      "y": 0.41314,
+      "scale": 0.97727,
+      "opacity": 1,
+      "variant": "day",
+      "dither": true,
+      "bar": true
+    },
+    {
+      "id": "todo-mxmam93r2i",
+      "kind": "todo",
+      "x": 0,
+      "y": 0.77891,
+      "scale": 0.9,
+      "opacity": 1,
+      "variant": "list"
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "x": 1,
+      "y": 0.21186,
+      "scale": 1.09756,
+      "opacity": 1,
+      "variant": "forecast",
+      "sky": true
+    },
+    {
+      "id": "cover",
+      "kind": "cover",
+      "x": 0.88954,
+      "y": 0.56267,
+      "scale": 0.71667,
+      "opacity": 1,
+      "variant": "art",
+      "caption": true,
+      "controls": true
+    },
+    {
+      "id": "sticker-hush",
+      "kind": "sticker",
+      "x": 1,
+      "y": 0.56267,
+      "scale": 0.76786,
+      "opacity": 1,
+      "source": "pictures/hush.png",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "tilt": 0,
+      "corner": 18,
+      "shadow": false,
+      "flip": false,
+      "look": "mono"
+    },
+    {
+      "id": "prompt",
+      "kind": "prompt",
+      "x": 1,
+      "y": 0.814,
+      "scale": 1,
+      "opacity": 1
+    },
+    {
+      "id": "sticker-smirk",
+      "kind": "sticker",
+      "x": 1,
+      "y": 0.90162,
+      "scale": 0.58929,
+      "opacity": 1,
+      "source": "pictures/soule-smirk.png",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "tilt": 8,
+      "corner": 0,
+      "shadow": true,
+      "flip": false,
+      "look": "photo"
+    }
+  ]
+}

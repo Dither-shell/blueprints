@@ -22,7 +22,12 @@ decisions, the security model and the status live in the shell repo:
 
 ## Status
 
-- Created locally (2026-12-14) with this README only. No GitHub remote yet:
-  ask the user before creating `Dither-shell/blueprints` (public).
-- Next: `docs/spec.md`, the validator, CI workflows, index builder/signer,
-  and the first blueprint (the user's Soule desktop).
+- Local only (do NOT push or create `Dither-shell/blueprints` on GitHub until
+  the user asks).
+- Phase 2 complete locally: `docs/spec.md`, `schema/catalog.json`,
+  `tools/validate.py` (+ 41 unit tests), `tools/build_index.py`,
+  `tools/credit.py`, `tools/sync_catalog.py`, `.github/workflows/`
+  (`validate.yml`, `comment.yml`, `publish.yml`), `.github/CODEOWNERS`, and
+  the first test blueprint `blueprints/soule/`.
+- Next: Phase 3 in `worktrees/arctic-blueprints` (shell Blueprints page,
+  export/import, animated dither confirmation modal, error modals).

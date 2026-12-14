@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "soule",
+  "name": "Soule",
+  "description": "Pink manga panels with a sleepy Soule in the middle. Clocks and a to-do on the left, weather, music and a daily prompt on the right, with two stickers.",
+  "tags": [
+    "anime",
+    "pink",
+    "video",
+    "stickers"
+  ],
+  "minArctic": "0.1.0",
+  "ref": {
+    "w": 1874,
+    "h": 933
+  }
+}

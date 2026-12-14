@@ -1,0 +1,5 @@
+# Infrastructure, validator, catalog and signing key require maintainer review.
+/.github/ @Mvkweb
+/tools/ @Mvkweb
+/schema/ @Mvkweb
+/keys/ @Mvkweb

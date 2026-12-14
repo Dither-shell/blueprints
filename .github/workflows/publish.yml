@@ -1,0 +1,70 @@
+# After a merge to main: credit the author, rebuild the index, sign it and
+# publish it on the `index` branch that Arctic reads. The signing key is a
+# secret of the `publish` environment, which only this job on main can use.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: publish
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --quiet -r tools/requirements.txt
+
+      - name: Validate everything on main
+        run: python tools/validate.py
+
+      - name: Credit authors of new blueprints
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git fetch origin index:index 2>/dev/null || true
+          git show index:authors.json > authors.json 2>/dev/null || echo '{}' > authors.json
+          python tools/credit.py authors.json "$REPO" "$SHA"
+
+      - name: Build and sign the index
+        env:
+          SIGNING_KEY: ${{ secrets.BLUEPRINTS_SIGNING_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
+          python tools/build_index.py --authors authors.json --out dist --key "$RUNNER_TEMP/key.pem"
+          rm -f "$RUNNER_TEMP/key.pem"
+          python tools/build_index.py --verify dist --pub keys/index.pub.pem
+          cp authors.json dist/authors.json
+
+      - name: Publish to the index branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add --orphan -B index ../published
+          cp dist/index.json dist/index.json.sig dist/authors.json ../published/
+          cd ../published
+          git add index.json index.json.sig authors.json
+          git commit -m "Publish index for ${GITHUB_SHA::7}"
+          git push --force origin index

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+dist/
+out/
+changed.txt
+report.md
+authors.json
+keys/*.priv.pem

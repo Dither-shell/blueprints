@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Regenerate schema/catalog.json from the Arctic shell sources.
+
+The validator must accept exactly what Arctic's importer accepts, so the
+widget kinds, variants and toggles come from Placement.js and the look
+settings from Blueprint.js, evaluated with node. Per-kind fields mirror
+Placement.read and live in FIELDS below: update them together.
+
+Usage: tools/sync_catalog.py <path to Arctic-shell checkout>
+"""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Fields Placement.read keeps per kind, beyond id/kind/x/y/scale/opacity,
+# variant and toggles. Types: bool, int:min:max, enum:a|b, text:max, file.
+FIELDS = {
+    "dial": {"face": "enum:dither|minimal|numerals|orbit"},
+    "lyrics": {"textOnly": "bool", "lyricStyle": "enum:dither|pixel"},
+    "image": {
+        "source": "file", "outline": "int:0:12", "dithered": "bool",
+        "ink": "enum:light|accent", "tilt": "int:-15:15", "corner": "int:0:60",
+        "shadow": "bool", "flip": "bool", "look": "enum:photo|dither|mono",
+        "fit": "enum:crop|fit", "frame": "bool", "caption": "text:40",
+    },
+    "sticker": {
+        "source": "file", "outline": "int:0:12", "dithered": "bool",
+        "ink": "enum:light|accent", "tilt": "int:-15:15", "corner": "int:0:60",
+        "shadow": "bool", "flip": "bool", "look": "enum:photo|mono",
+    },
+}
+
+JS = r"""
+const fs = require("fs");
+const dir = process.argv[1];
+const load = (file, names) => {
+    const out = {};
+    new Function("out", fs.readFileSync(dir + file, "utf8") + "\n" +
+        names.map(n => `out.${n} = ${n};`).join("\n"))(out);
+    return out;
+};
+const p = load("/modules/background/Placement.js", ["catalog"]);
+const b = load("/modules/background/Blueprint.js", ["spec", "accents"]);
+console.log(JSON.stringify({
+    kinds: p.catalog.map(c => ({
+        id: c.id,
+        multi: c.multi === true,
+        variants: (c.variants ?? []).map(v => v.id),
+        toggles: (c.toggles ?? []).map(t => t.id),
+    })),
+    look: b.spec,
+    accents: b.accents,
+}));
+"""
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    shell = Path(sys.argv[1]).resolve()
+    raw = subprocess.run(["node", "-e", JS, str(shell)], check=True,
+                         capture_output=True, text=True).stdout
+    data = json.loads(raw)
+    for kind in data["kinds"]:
+        kind["fields"] = FIELDS.get(kind["id"], {})
+    out = ROOT / "schema" / "catalog.json"
+    out.write_text(json.dumps(data, indent=2) + "\n")
+    print(f"wrote {out.relative_to(ROOT)}: {len(data['kinds'])} kinds")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
