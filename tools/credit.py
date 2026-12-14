@@ -19,19 +19,21 @@ import sys
 from pathlib import Path
 
 
-def changed_blueprints(sha: str) -> list[str]:
+def all_blueprints() -> list[str]:
+    bp_root = Path(__file__).resolve().parent.parent / "blueprints"
+    if not bp_root.is_dir():
+        return []
+    return sorted(p.name for p in bp_root.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+
+def added_commit(bp_id: str) -> str | None:
     out = subprocess.run(
-        ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha],
+        ["git", "log", "--diff-filter=A", "--format=%H", "-n", "1", "--", f"blueprints/{bp_id}/blueprint.json"],
         check=True,
         capture_output=True,
         text=True,
-    ).stdout
-    ids: set[str] = set()
-    for line in out.splitlines():
-        parts = line.strip().split("/")
-        if len(parts) >= 2 and parts[0] == "blueprints" and parts[1] != ".gitkeep":
-            ids.add(parts[1])
-    return sorted(ids)
+    ).stdout.strip()
+    return out or None
 
 
 def pr_author(repo: str, sha: str) -> dict | None:
@@ -77,17 +79,17 @@ def main() -> int:
     sha = sys.argv[3]
 
     authors = json.loads(authors_path.read_text(encoding="utf-8")) if authors_path.exists() else {}
-    new_ids = [bp_id for bp_id in changed_blueprints(sha) if bp_id not in authors]
+    new_ids = [bp_id for bp_id in all_blueprints() if bp_id not in authors]
     if not new_ids:
         print("credit: no new blueprints to credit")
         return 0
 
-    author = pr_author(repo, sha)
-    if not author:
-        print(f"credit: could not resolve GitHub author for {sha}", file=sys.stderr)
-        return 1
-
     for bp_id in new_ids:
+        commit_sha = added_commit(bp_id) or sha
+        author = pr_author(repo, commit_sha)
+        if not author:
+            print(f"credit: could not resolve GitHub author for {bp_id} ({commit_sha})", file=sys.stderr)
+            return 1
         authors[bp_id] = author
         print(f"credit: {bp_id} -> @{author['login']} ({author['id']})")
 
