@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 FIELDS = {
     "dial": {"face": "enum:dither|minimal|numerals|orbit"},
     "lyrics": {"textOnly": "bool", "lyricStyle": "enum:dither|pixel"},
+    "pixel": {"clockFont": "enum:slim|clean|pixel", "clockTone": "enum:duo|soft|accent|light"},
+    "globe": {"globeInk": "enum:light|accent"},
+    "profile": {"profileStyle": "enum:silk|contours|aurora"},
     "image": {
         "source": "file", "outline": "int:0:12", "dithered": "bool",
         "ink": "enum:light|accent", "tilt": "int:-15:15", "corner": "int:0:60",

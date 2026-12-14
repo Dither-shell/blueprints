@@ -12,9 +12,21 @@
     {
       "id": "pixel",
       "multi": false,
-      "variants": [],
-      "toggles": [],
-      "fields": {}
+      "variants": [
+        "row",
+        "stack",
+        "tall",
+        "poster"
+      ],
+      "toggles": [
+        "date",
+        "dither",
+        "shadow"
+      ],
+      "fields": {
+        "clockFont": "enum:slim|clean|pixel",
+        "clockTone": "enum:duo|soft|accent|light"
+      }
     },
     {
       "id": "date",
@@ -33,7 +45,10 @@
     {
       "id": "lyrics",
       "multi": false,
-      "variants": [],
+      "variants": [
+        "lines",
+        "player"
+      ],
       "toggles": [],
       "fields": {
         "textOnly": "bool",
@@ -78,15 +93,53 @@
     {
       "id": "calendar",
       "multi": false,
-      "variants": [],
-      "toggles": [],
+      "variants": [
+        "month",
+        "wide",
+        "clear"
+      ],
+      "toggles": [
+        "haze",
+        "dither"
+      ],
       "fields": {}
+    },
+    {
+      "id": "globe",
+      "multi": false,
+      "variants": [
+        "globe",
+        "clear",
+        "wide"
+      ],
+      "toggles": [
+        "spin",
+        "sunlit",
+        "home"
+      ],
+      "fields": {
+        "globeInk": "enum:light|accent"
+      }
     },
     {
       "id": "cpu",
       "multi": false,
       "variants": [],
       "toggles": [],
+      "fields": {}
+    },
+    {
+      "id": "gpu",
+      "multi": false,
+      "variants": [
+        "card",
+        "wide",
+        "compact"
+      ],
+      "toggles": [
+        "dither",
+        "vram"
+      ],
       "fields": {}
     },
     {
@@ -134,6 +187,23 @@
       "variants": [],
       "toggles": [],
       "fields": {}
+    },
+    {
+      "id": "profile",
+      "multi": false,
+      "variants": [
+        "card",
+        "banner",
+        "strip",
+        "badge"
+      ],
+      "toggles": [
+        "banner",
+        "actions"
+      ],
+      "fields": {
+        "profileStyle": "enum:silk|contours|aurora"
+      }
     },
     {
       "id": "image",
