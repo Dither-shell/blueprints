@@ -118,7 +118,7 @@
         "home"
       ],
       "fields": {
-        "globeInk": "enum:light|accent"
+        "globeInk": "enum:accent|light"
       }
     },
     {
@@ -215,6 +215,7 @@
         "outline": "int:0:12",
         "dithered": "bool",
         "ink": "enum:light|accent",
+        "rim": "enum:none|glass|tint|dither",
         "tilt": "int:-15:15",
         "corner": "int:0:60",
         "shadow": "bool",
@@ -235,6 +236,7 @@
         "outline": "int:0:12",
         "dithered": "bool",
         "ink": "enum:light|accent",
+        "rim": "enum:none|glass|tint|dither",
         "tilt": "int:-15:15",
         "corner": "int:0:60",
         "shadow": "bool",
