@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+NO_GLASS_KINDS = {"dial", "image", "sticker"}
+
 # Fields Placement.read keeps per kind, beyond id/kind/x/y/scale/opacity,
 # variant and toggles. Types: bool, int:min:max, enum:a|b, text:max, file.
 FIELDS = {
@@ -90,7 +92,10 @@ def main() -> int:
     ).stdout
     data = json.loads(raw)
     for kind in data["kinds"]:
-        kind["fields"] = FIELDS.get(kind["id"], {})
+        fields = dict(FIELDS.get(kind["id"], {}))
+        if kind["id"] not in NO_GLASS_KINDS:
+            fields["glass"] = "enum:off|soft|rim|lens"
+        kind["fields"] = fields
     out = ROOT / "schema" / "catalog.json"
     out.write_text(json.dumps(data, indent=2) + "\n")
     print(f"wrote {out.relative_to(ROOT)}: {len(data['kinds'])} kinds")
