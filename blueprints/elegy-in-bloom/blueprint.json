@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "elegy-in-bloom",
+  "name": "Elegy in Bloom",
+  "description": "Lavender gothic ruins with Lily framed in the center. Liquid Glass cards, clear accent globe, CD jewel case, transparent floating lyrics, and three perched chibi stickers.",
+  "tags": [
+    "anime",
+    "lavender",
+    "dark",
+    "glass",
+    "stickers"
+  ],
+  "minArctic": "0.1.0",
+  "ref": {
+    "w": 1874,
+    "h": 933
+  }
+}
