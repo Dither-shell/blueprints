@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "blueprints": [
+    {
+      "id": "elegy-in-bloom",
+      "name": "Elegy in Bloom",
+      "description": "Lavender gothic ruins with Lily framed in the center. Liquid Glass cards, clear accent globe, CD jewel case, transparent floating lyrics, and three perched chibi stickers.",
+      "tags": [
+        "anime",
+        "lavender",
+        "dark",
+        "glass",
+        "stickers"
+      ],
+      "minArctic": "0.1.0",
+      "ref": {
+        "w": 1874,
+        "h": 933
+      },
+      "author": {
+        "avatar": "https://avatars.githubusercontent.com/u/53517019?v=4",
+        "id": 53517019,
+        "login": "Mvkweb"
+      },
+      "video": false,
+      "widgets": 16,
+      "stickers": 6,
+      "files": {
+        "blueprint.json": {
+          "sha256": "932c9b22d4aa15b957a7de79f75ba7ac872a7f06d966599fb9c91ff1c9c9991b",
+          "size": 418
+        },
+        "layout.json": {
+          "sha256": "db7e890bb9db85f4daa24cfdd2eb3d223f82789de095605fb328095f54bd212c",
+          "size": 4688
+        },
+        "look.json": {
+          "sha256": "4cc7e6a8252cc162951704903e31c178b3e159bac69be41f7eb5a86d101b246d",
+          "size": 636
+        },
+        "pictures/bloom.png": {
+          "sha256": "552f2c9ef97d131f0127df646aebd471452d1de56c8045b880a18b61d89edae8",
+          "size": 613755
+        },
+        "pictures/chess.png": {
+          "sha256": "de534175af0972732461d38349a91475d7c113c95eafc24c205575cf08f42dfb",
+          "size": 564450
+        },
+        "pictures/fire.png": {
+          "sha256": "0df4d339e51e4a1093eac884a4135169975efd3a728a2ff7317ef9a343920d1f",
+          "size": 365358
+        },
+        "pictures/lilies.png": {
+          "sha256": "c03b58e2725fc288c5f6264c83230aedb250f6383776546305b4c1e9f2714f55",
+          "size": 706787
+        },
+        "pictures/smug.png": {
+          "sha256": "3f1ae0281dbf0733f6b1dc2b5e02383eabdd09a556968d5c3c4b054a5d615b82",
+          "size": 164585
+        },
+        "pictures/sparkle.png": {
+          "sha256": "419f7aac98da1c36e69ccae50e3e9d9ad0ae81b05b6ff7d75658bc83d558d370",
+          "size": 637446
+        },
+        "preview.png": {
+          "sha256": "acf5d22ba0f3d2eb02349a15384b88d41ecbcb82404c58a6d7f8cf01ce9201ff",
+          "size": 3068509
+        },
+        "wallpaper.jpg": {
+          "sha256": "2e1640d70cf390b0746951a3eaae512d87ca383ab2fdf1ef029d6646f3c7fd10",
+          "size": 590738
+        }
+      }
+    },
+    {
+      "id": "soule",
+      "name": "Soule",
+      "description": "Pink manga panels with a sleepy Soule in the middle. Clocks and a to-do on the left, weather, music and a daily prompt on the right, with two stickers.",
+      "tags": [
+        "anime",
+        "pink",
+        "video",
+        "stickers"
+      ],
+      "minArctic": "0.1.0",
+      "ref": {
+        "w": 1874,
+        "h": 933
+      },
+      "author": {
+        "avatar": "https://avatars.githubusercontent.com/u/53517019?v=4",
+        "id": 53517019,
+        "login": "Mvkweb"
+      },
+      "video": true,
+      "widgets": 9,
+      "stickers": 2,
+      "files": {
+        "blueprint.json": {
+          "sha256": "0b2deaa52a5bacde491886d0f625e7e90af4cbd2adde48ab2605893c7ca34a04",
+          "size": 364
+        },
+        "layout.json": {
+          "sha256": "c5a2d44830b44dbd539dee004b8014da4481fcd98271c02fedbd74c28cf1c974",
+          "size": 1963
+        },
+        "look.json": {
+          "sha256": "4cc7e6a8252cc162951704903e31c178b3e159bac69be41f7eb5a86d101b246d",
+          "size": 636
+        },
+        "pictures/hush.png": {
+          "sha256": "8a4879c429da64846192917d43375f8482c32fb67f11d561f68f1fa346071ace",
+          "size": 1016334
+        },
+        "pictures/soule-smirk.png": {
+          "sha256": "09314359563e0cc405667396e68eaab7a7dcce4f9238fa67de392e8255637cf8",
+          "size": 458040
+        },
+        "preview.png": {
+          "sha256": "6f437ce4c92cee6e1f4d0cfa4b03fd229e0b99220632480cbd1c9d858bb68c35",
+          "size": 1425829
+        },
+        "wallpaper.mp4": {
+          "sha256": "011306d94d3acca9396bd41c13a389a8946ccf7e52eec2027d5253d9c744af3b",
+          "size": 27455265
+        }
+      }
+    }
+  ]
+}
