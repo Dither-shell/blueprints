@@ -43,8 +43,14 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
         run: |
-          git fetch origin index:index 2>/dev/null || true
-          git show index:authors.json > authors.json 2>/dev/null || echo '{}' > authors.json
+          # Read the published credits from the fetched ref, without making a
+          # local `index` branch: the publish step creates that branch itself,
+          # and `git worktree add --orphan -B index` fails if it already exists.
+          if git fetch origin index 2>/dev/null; then
+            git show FETCH_HEAD:authors.json > authors.json 2>/dev/null || echo '{}' > authors.json
+          else
+            echo '{}' > authors.json
+          fi
           python tools/credit.py authors.json "$REPO" "$SHA"
 
       - name: Build and sign the index

@@ -25,7 +25,8 @@
       ],
       "fields": {
         "clockFont": "enum:slim|clean|pixel",
-        "clockTone": "enum:duo|soft|accent|light"
+        "clockTone": "enum:duo|soft|accent|light",
+        "glass": "enum:off|soft|rim|lens"
       }
     },
     {
@@ -40,27 +41,36 @@
         "dither",
         "bar"
       ],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "lyrics",
       "multi": false,
       "variants": [
         "lines",
-        "player"
+        "player",
+        "quote"
       ],
       "toggles": [],
       "fields": {
         "textOnly": "bool",
-        "lyricStyle": "enum:dither|pixel"
+        "lyricStyle": "enum:dither|pixel",
+        "glass": "enum:off|soft|rim|lens"
       }
     },
     {
       "id": "music",
       "multi": false,
-      "variants": [],
+      "variants": [
+        "turntable",
+        "jewel"
+      ],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "cover",
@@ -74,7 +84,9 @@
         "caption",
         "controls"
       ],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "weather",
@@ -88,7 +100,9 @@
       "toggles": [
         "sky"
       ],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "calendar",
@@ -102,7 +116,9 @@
         "haze",
         "dither"
       ],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "globe",
@@ -118,7 +134,8 @@
         "home"
       ],
       "fields": {
-        "globeInk": "enum:light|accent"
+        "globeInk": "enum:accent|light",
+        "glass": "enum:off|soft|rim|lens"
       }
     },
     {
@@ -126,7 +143,9 @@
       "multi": false,
       "variants": [],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "gpu",
@@ -140,28 +159,36 @@
         "dither",
         "vram"
       ],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "ram",
       "multi": false,
       "variants": [],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "disk",
       "multi": false,
       "variants": [],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "note",
       "multi": true,
       "variants": [],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "todo",
@@ -172,21 +199,27 @@
         "compact"
       ],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "timer",
       "multi": false,
       "variants": [],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "prompt",
       "multi": false,
       "variants": [],
       "toggles": [],
-      "fields": {}
+      "fields": {
+        "glass": "enum:off|soft|rim|lens"
+      }
     },
     {
       "id": "profile",
@@ -202,7 +235,8 @@
         "actions"
       ],
       "fields": {
-        "profileStyle": "enum:silk|contours|aurora"
+        "profileStyle": "enum:silk|contours|aurora",
+        "glass": "enum:off|soft|rim|lens"
       }
     },
     {
@@ -215,6 +249,7 @@
         "outline": "int:0:12",
         "dithered": "bool",
         "ink": "enum:light|accent",
+        "rim": "enum:none|glass|tint|dither",
         "tilt": "int:-15:15",
         "corner": "int:0:60",
         "shadow": "bool",
@@ -235,6 +270,7 @@
         "outline": "int:0:12",
         "dithered": "bool",
         "ink": "enum:light|accent",
+        "rim": "enum:none|glass|tint|dither",
         "tilt": "int:-15:15",
         "corner": "int:0:60",
         "shadow": "bool",
