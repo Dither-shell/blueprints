@@ -186,7 +186,10 @@
       "variants": [
         "card",
         "compact",
-        "slim"
+        "slim",
+        "parts",
+        "list",
+        "drives"
       ],
       "toggles": [],
       "fields": {
