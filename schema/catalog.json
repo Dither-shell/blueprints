@@ -141,7 +141,11 @@
     {
       "id": "cpu",
       "multi": false,
-      "variants": [],
+      "variants": [
+        "card",
+        "compact",
+        "slim"
+      ],
       "toggles": [],
       "fields": {
         "glass": "enum:off|soft|rim|lens"
@@ -166,7 +170,11 @@
     {
       "id": "ram",
       "multi": false,
-      "variants": [],
+      "variants": [
+        "card",
+        "compact",
+        "slim"
+      ],
       "toggles": [],
       "fields": {
         "glass": "enum:off|soft|rim|lens"
@@ -175,7 +183,14 @@
     {
       "id": "disk",
       "multi": false,
-      "variants": [],
+      "variants": [
+        "card",
+        "compact",
+        "slim",
+        "parts",
+        "list",
+        "drives"
+      ],
       "toggles": [],
       "fields": {
         "glass": "enum:off|soft|rim|lens"
@@ -184,7 +199,10 @@
     {
       "id": "note",
       "multi": true,
-      "variants": [],
+      "variants": [
+        "board",
+        "compact"
+      ],
       "toggles": [],
       "fields": {
         "glass": "enum:off|soft|rim|lens"
@@ -206,7 +224,10 @@
     {
       "id": "timer",
       "multi": false,
-      "variants": [],
+      "variants": [
+        "card",
+        "compact"
+      ],
       "toggles": [],
       "fields": {
         "glass": "enum:off|soft|rim|lens"
