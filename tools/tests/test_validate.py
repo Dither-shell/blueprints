@@ -106,6 +106,15 @@ class Blueprint(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(self.problems(), [])
 
+    def test_native_canvas_dimensions(self):
+        weather = self.layout["widgets"][1]
+        weather.update(width=432, height=176)
+        self.write()
+        self.assertEqual(self.problems(), [])
+        weather["width"] = 1025
+        self.write()
+        self.assertFails("width")
+
     # ---- structure -------------------------------------------------------
     def test_code_file_rejected(self):
         (self.bp / "evil.qml").write_text("import QtQuick\nItem {}\n")
