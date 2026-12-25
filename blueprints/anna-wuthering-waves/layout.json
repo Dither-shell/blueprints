@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "ref": {
+    "w": 1874,
+    "h": 933
+  },
+  "widgets": [
+    {
+      "id": "globe",
+      "kind": "globe",
+      "x": 0,
+      "y": 1,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "wide",
+      "spin": true,
+      "sunlit": true,
+      "home": false,
+      "glass": "rim",
+      "globeInk": "accent"
+    },
+    {
+      "id": "cpu",
+      "kind": "cpu",
+      "x": 0,
+      "y": 0.7276118085038746,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "compact",
+      "glass": "rim"
+    },
+    {
+      "id": "gpu",
+      "kind": "gpu",
+      "x": 0,
+      "y": 0.5,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "wide",
+      "dither": true,
+      "vram": true,
+      "glass": "rim"
+    },
+    {
+      "id": "ram",
+      "kind": "ram",
+      "x": 0.11412358133669609,
+      "y": 0.7208706786171575,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "card",
+      "glass": "soft"
+    },
+    {
+      "id": "dial",
+      "kind": "dial",
+      "x": 0.027691558639157683,
+      "y": 0.12056832316284194,
+      "scale": 0.913770053475936,
+      "opacity": 0.3,
+      "face": "dither"
+    },
+    {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "x": 0.4014306064229112,
+      "y": 1,
+      "scale": 1.1501985776760888,
+      "opacity": 1,
+      "variant": "lines",
+      "textOnly": true,
+      "lyricStyle": "pixel"
+    },
+    {
+      "id": "calendar",
+      "kind": "calendar",
+      "x": 0.9860686842888136,
+      "y": 1,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "wide",
+      "haze": true,
+      "dither": true,
+      "glass": "rim"
+    },
+    {
+      "id": "sticker-my2xigq4zh",
+      "kind": "sticker",
+      "x": 0.23393304775503726,
+      "y": 0.4760135936141627,
+      "scale": 0.8424369747899156,
+      "opacity": 1,
+      "source": "pictures/annasticker1.jpg",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "rim": "tint",
+      "tilt": -8,
+      "corner": 44,
+      "shadow": true,
+      "flip": true,
+      "look": "photo"
+    },
+    {
+      "id": "image-my2xjn98do",
+      "kind": "image",
+      "x": 0.01029597840019944,
+      "y": 0.1487662641450005,
+      "scale": 1.0012834224598928,
+      "opacity": 0.49,
+      "source": "pictures/anna2.jpg",
+      "outline": 0,
+      "dithered": false,
+      "ink": "light",
+      "rim": "none",
+      "tilt": -15,
+      "corner": 21,
+      "shadow": false,
+      "flip": false,
+      "look": "dither",
+      "fit": "fit",
+      "frame": false,
+      "caption": "arctic ontop"
+    },
+    {
+      "id": "disk",
+      "kind": "disk",
+      "x": 0.9597093791281374,
+      "y": 0.7223855661016503,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "parts",
+      "glass": "soft"
+    },
+    {
+      "id": "pixel",
+      "kind": "pixel",
+      "x": 0.07196570384426172,
+      "y": 0.09112426035502959,
+      "scale": 0.5,
+      "opacity": 0.7,
+      "variant": "row",
+      "date": true,
+      "dither": true,
+      "shadow": true,
+      "clockFont": "pixel",
+      "clockTone": "accent"
+    }
+  ]
+}
