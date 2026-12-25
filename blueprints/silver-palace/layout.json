@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "ref": {
+    "w": 2464,
+    "h": 1348
+  },
+  "widgets": [
+    {
+      "id": "dial",
+      "kind": "dial",
+      "x": 1,
+      "y": 0,
+      "scale": 1,
+      "opacity": 1,
+      "face": "dither"
+    },
+    {
+      "id": "cover",
+      "kind": "cover",
+      "x": 0.05295752586027766,
+      "y": 1,
+      "scale": 1.0926459113607991,
+      "opacity": 1,
+      "variant": "strip",
+      "caption": true,
+      "controls": true
+    },
+    {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "x": 0.5,
+      "y": 0.935589114524276,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "lines",
+      "textOnly": true,
+      "lyricStyle": "pixel"
+    },
+    {
+      "id": "globe",
+      "kind": "globe",
+      "x": 0.9872727272727273,
+      "y": 0.532536589410838,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "clear",
+      "spin": true,
+      "sunlit": true,
+      "home": false,
+      "globeInk": "accent"
+    },
+    {
+      "id": "profile",
+      "kind": "profile",
+      "x": 0.035019866318786695,
+      "y": 0.5,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "card",
+      "banner": true,
+      "actions": true,
+      "profileStyle": "silk"
+    },
+    {
+      "id": "sticker-my328lwarp",
+      "kind": "sticker",
+      "x": 0.9979984918341421,
+      "y": 0.17800006964008983,
+      "scale": 0.675764529828785,
+      "opacity": 1,
+      "source": "pictures/meow.png",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "rim": "none",
+      "tilt": 15,
+      "corner": 0,
+      "shadow": false,
+      "flip": false,
+      "look": "photo"
+    },
+    {
+      "id": "sticker-my32b4pxyf",
+      "kind": "sticker",
+      "x": 0.1546588592921532,
+      "y": 0.5689196692648769,
+      "scale": 0.556194405430711,
+      "opacity": 1,
+      "source": "pictures/hmp.png",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "rim": "none",
+      "tilt": 15,
+      "corner": 0,
+      "shadow": false,
+      "flip": false,
+      "look": "photo"
+    },
+    {
+      "id": "sticker-my32bt5ajy",
+      "kind": "sticker",
+      "x": 0.016580105950316833,
+      "y": 1,
+      "scale": 0.5371020599250933,
+      "opacity": 1,
+      "source": "pictures/bro.png",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "rim": "none",
+      "tilt": 0,
+      "corner": 0,
+      "shadow": false,
+      "flip": false,
+      "look": "photo"
+    },
+    {
+      "id": "note-my32ci42i6",
+      "kind": "note",
+      "x": 0.013089696362880111,
+      "y": 0.04896944062390621,
+      "scale": 1.184020684371808,
+      "opacity": 1
+    }
+  ]
+}
