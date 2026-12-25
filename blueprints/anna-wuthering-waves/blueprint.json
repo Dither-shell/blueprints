@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "anna-wuthering-waves",
+  "name": "Anna - Wuthering Waves",
+  "description": "Weird way to do the clock but this gave an idea to make the clock image change-able.",
+  "tags": [
+    "video"
+  ],
+  "minArctic": "0.1.0",
+  "ref": {
+    "w": 1874,
+    "h": 933
+  }
+}
