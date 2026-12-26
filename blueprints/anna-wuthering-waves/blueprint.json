@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "anna-wuthering-waves",
+  "name": "Anna - Wuthering Waves",
+  "description": "i literally will make a a clock variant like this because of this now.",
+  "tags": [
+    "video"
+  ],
+  "minArctic": "0.1.0",
+  "ref": {
+    "w": 1874,
+    "h": 933
+  }
+}
