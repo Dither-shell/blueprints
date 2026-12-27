@@ -32,6 +32,11 @@ FIELDS = {
     "profile": {"profileStyle": "enum:silk|contours|aurora"},
     "globe": {"globeInk": "enum:accent|light"},
     "lyrics": {"textOnly": "bool", "lyricStyle": "enum:dither|pixel"},
+    "battery": {"meter": "enum:bar|pills"},
+    "cpu": {"meter": "enum:bar|pills"},
+    "gpu": {"meter": "enum:bar|pills"},
+    "ram": {"meter": "enum:bar|pills"},
+    "disk": {"meter": "enum:bar|pills"},
     "image": {
         "source": "file",
         "outline": "int:0:12",

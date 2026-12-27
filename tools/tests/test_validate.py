@@ -106,6 +106,27 @@ class Blueprint(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(self.problems(), [])
 
+    def test_small_meter_layouts(self):
+        meters = []
+        for kind in ("battery", "network", "cpu", "ram", "gpu", "disk"):
+            widget = dict(id=kind, kind=kind, x=0, y=0, scale=1, opacity=1)
+            meters.append(widget)
+            self.layout["widgets"].append(widget)
+        for variant, width, height in (("mini", 176, 80), ("tile", 80, 80), ("chip", 176, 48)):
+            for widget in meters:
+                widget.update(variant=variant, width=width, height=height)
+                if widget["kind"] != "network":
+                    widget["meter"] = "pills" if variant == "tile" else "bar"
+            self.write()
+            self.assertEqual(self.problems(), [])
+        meters[0]["meter"] = "spark"
+        self.write()
+        self.assertFails("meter")
+        meters[0]["meter"] = "bar"
+        widget["device"] = "eth0"
+        self.write()
+        self.assertFails("device")
+
     def test_native_canvas_dimensions(self):
         weather = self.layout["widgets"][1]
         weather.update(width=432, height=176)

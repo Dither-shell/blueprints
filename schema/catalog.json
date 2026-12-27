@@ -162,12 +162,16 @@
       "variants": [
         "card",
         "compact",
-        "slim"
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
         "width": "int:1:1024",
         "height": "int:1:1024",
+        "meter": "enum:bar|pills",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -177,7 +181,10 @@
       "variants": [
         "card",
         "wide",
-        "compact"
+        "compact",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "dither",
@@ -186,6 +193,7 @@
       "fields": {
         "width": "int:1:1024",
         "height": "int:1:1024",
+        "meter": "enum:bar|pills",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -195,12 +203,16 @@
       "variants": [
         "card",
         "compact",
-        "slim"
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
         "width": "int:1:1024",
         "height": "int:1:1024",
+        "meter": "enum:bar|pills",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -213,7 +225,48 @@
         "slim",
         "parts",
         "list",
-        "drives"
+        "drives",
+        "mini",
+        "tile",
+        "chip"
+      ],
+      "toggles": [],
+      "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "meter": "enum:bar|pills",
+        "glass": "enum:off|soft|rim|lens"
+      }
+    },
+    {
+      "id": "battery",
+      "multi": false,
+      "variants": [
+        "card",
+        "compact",
+        "slim",
+        "mini",
+        "tile",
+        "chip"
+      ],
+      "toggles": [],
+      "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "meter": "enum:bar|pills",
+        "glass": "enum:off|soft|rim|lens"
+      }
+    },
+    {
+      "id": "network",
+      "multi": false,
+      "variants": [
+        "card",
+        "compact",
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
