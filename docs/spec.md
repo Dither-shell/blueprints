@@ -47,7 +47,12 @@ All files are checked by magic bytes and decoded (`Pillow` for images,
 - `layout.json` uses `schema: 1`, `ref: { w, h }` (the widget area it was
   designed on), and `widgets: [...]` validated against `schema/catalog.json`.
   Every `sticker` / `image` `source` must be a bare filename under `pictures/`
-  that exists in the blueprint.
+  that exists in the blueprint. Any widget may set `style` (`<plugin id>/<style id>`)
+  and `styleOptions`; the plugin is optional, and those widgets fall back to
+  their normal look when it isn't installed.
+  The index lists those plugins (`plugins`), and Arctic asks before it applies
+  such a look: install the plugin, or go on with the normal widgets. Nothing
+  from a plugin may be inside a blueprint.
 - `look.json` contains only allow-listed visual sections (`appearance`,
   `frame`, `notch`, `panel`, `dock`, `osd`, `sidebar`). Personal or backend
   settings (pinned apps, weather location, notes, to-do text, paths, tokens)

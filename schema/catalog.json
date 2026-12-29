@@ -6,6 +6,10 @@
       "variants": [],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "face": "enum:dither|minimal|numerals|orbit"
       }
     },
@@ -24,6 +28,10 @@
         "shadow"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "clockFont": "enum:slim|clean|pixel",
         "clockTone": "enum:duo|soft|accent|light",
         "glass": "enum:off|soft|rim|lens"
@@ -42,6 +50,10 @@
         "bar"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -55,6 +67,10 @@
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "textOnly": "bool",
         "lyricStyle": "enum:dither|pixel",
         "glass": "enum:off|soft|rim|lens"
@@ -69,6 +85,10 @@
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -85,6 +105,10 @@
         "controls"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -101,6 +125,10 @@
         "sky"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -117,6 +145,10 @@
         "dither"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -134,6 +166,10 @@
         "home"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "globeInk": "enum:accent|light",
         "glass": "enum:off|soft|rim|lens"
       }
@@ -144,10 +180,18 @@
       "variants": [
         "card",
         "compact",
-        "slim"
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
+        "meter": "enum:bar|pills",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -157,13 +201,21 @@
       "variants": [
         "card",
         "wide",
-        "compact"
+        "compact",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "dither",
         "vram"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
+        "meter": "enum:bar|pills",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -173,10 +225,18 @@
       "variants": [
         "card",
         "compact",
-        "slim"
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
+        "meter": "enum:bar|pills",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -189,10 +249,59 @@
         "slim",
         "parts",
         "list",
-        "drives"
+        "drives",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
+        "meter": "enum:bar|pills",
+        "glass": "enum:off|soft|rim|lens"
+      }
+    },
+    {
+      "id": "battery",
+      "multi": false,
+      "variants": [
+        "card",
+        "compact",
+        "slim",
+        "mini",
+        "tile",
+        "chip"
+      ],
+      "toggles": [],
+      "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
+        "meter": "enum:bar|pills",
+        "glass": "enum:off|soft|rim|lens"
+      }
+    },
+    {
+      "id": "network",
+      "multi": false,
+      "variants": [
+        "card",
+        "compact",
+        "slim",
+        "mini",
+        "tile",
+        "chip"
+      ],
+      "toggles": [],
+      "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -205,6 +314,10 @@
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -218,6 +331,10 @@
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -230,6 +347,10 @@
       ],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -239,6 +360,10 @@
       "variants": [],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "glass": "enum:off|soft|rim|lens"
       }
     },
@@ -256,6 +381,10 @@
         "actions"
       ],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "profileStyle": "enum:silk|contours|aurora",
         "glass": "enum:off|soft|rim|lens"
       }
@@ -266,6 +395,10 @@
       "variants": [],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "source": "file",
         "outline": "int:0:12",
         "dithered": "bool",
@@ -287,6 +420,10 @@
       "variants": [],
       "toggles": [],
       "fields": {
+        "width": "int:1:1024",
+        "height": "int:1:1024",
+        "style": "style",
+        "styleOptions": "style-options",
         "source": "file",
         "outline": "int:0:12",
         "dithered": "bool",

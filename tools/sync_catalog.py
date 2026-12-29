@@ -18,8 +18,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 NO_GLASS_KINDS = {"dial", "image", "sticker"}
 
+# Native Canvas dimensions are optional on every kind (legacy layouts use scale).
+SIZE_FIELDS = {"width": "int:1:1024", "height": "int:1:1024"}
+# Plugin widget styles are optional on every kind (Placement.read).
+STYLE_FIELDS = {"style": "style", "styleOptions": "style-options"}
+
 # Fields Placement.read keeps per kind, beyond id/kind/x/y/scale/opacity,
-# variant and toggles. Types: bool, int:min:max, enum:a|b, text:max, file.
+# variant and toggles. Types: bool, int:min:max, enum:a|b, text:max, file,
+# style, style-options.
 FIELDS = {
     "dial": {"face": "enum:dither|minimal|numerals|orbit"},
     "pixel": {
@@ -29,6 +35,11 @@ FIELDS = {
     "profile": {"profileStyle": "enum:silk|contours|aurora"},
     "globe": {"globeInk": "enum:accent|light"},
     "lyrics": {"textOnly": "bool", "lyricStyle": "enum:dither|pixel"},
+    "battery": {"meter": "enum:bar|pills"},
+    "cpu": {"meter": "enum:bar|pills"},
+    "gpu": {"meter": "enum:bar|pills"},
+    "ram": {"meter": "enum:bar|pills"},
+    "disk": {"meter": "enum:bar|pills"},
     "image": {
         "source": "file",
         "outline": "int:0:12",
@@ -92,7 +103,7 @@ def main() -> int:
     ).stdout
     data = json.loads(raw)
     for kind in data["kinds"]:
-        fields = dict(FIELDS.get(kind["id"], {}))
+        fields = {**SIZE_FIELDS, **STYLE_FIELDS, **FIELDS.get(kind["id"], {})}
         if kind["id"] not in NO_GLASS_KINDS:
             fields["glass"] = "enum:off|soft|rim|lens"
         kind["fields"] = fields

@@ -37,6 +37,12 @@ TAG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,19}$")
 FILE_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}\.(png|jpg|webp)$")
 SEMVER_RE = re.compile(r"^\d{1,3}\.\d{1,3}\.\d{1,3}$")
 MULTI_ID_RE = re.compile(r"^[a-z]+-[a-z0-9]{1,24}$")
+# Matches styleKey and optionId in Arctic-shell's Placement.js.
+STYLE_KEY_RE = re.compile(
+    r"^[a-z0-9][a-z0-9-]{0,38}\.[a-z0-9][a-z0-9-]{0,47}/[a-z][a-zA-Z0-9]{0,23}\Z"
+)
+OPTION_ID_RE = re.compile(r"^[a-z][a-zA-Z0-9]{0,23}\Z")
+MAX_STYLE_OPTIONS = 12
 
 MB = 1024 * 1024
 LIMITS = {
@@ -293,6 +299,29 @@ def check_field(
                 path, f"{where} points to pictures/{name}, which isn't in the blueprint"
             )
             return
+    elif kind == "style":
+        if not isinstance(value, str) or not STYLE_KEY_RE.match(value):
+            r.fail(path, f"{where} must look like '<plugin id>/<style id>'")
+        return
+    elif kind == "style-options":
+        if not isinstance(value, dict):
+            r.fail(path, f"{where} must be an object mapping option ids to choice ids")
+            return
+        if len(value) > MAX_STYLE_OPTIONS:
+            r.fail(path, f"{where} has more than {MAX_STYLE_OPTIONS} options")
+            return
+        for k, v in value.items():
+            if (
+                not isinstance(k, str)
+                or not OPTION_ID_RE.match(k)
+                or not isinstance(v, str)
+                or not OPTION_ID_RE.match(v)
+            ):
+                r.fail(
+                    path,
+                    f"{where}.{k} must use short ids (a letter followed by up to 23 letters or digits)",
+                )
+        return
     else:
         ok = False
     if not ok:
@@ -379,6 +408,12 @@ def check_layout(bp: Path, r: Result, files: set[str]):
                 check_field(path, rule, w[key], r, f"{where}.{key}", files)
                 if rule == "file" and isinstance(w[key], str):
                     used.add(w[key].removeprefix("pictures/"))
+        if "styleOptions" in w and "style" not in w:
+            r.fail(
+                path,
+                f"{where}.styleOptions requires {where}.style",
+                "set style to '<plugin id>/<style id>' or remove styleOptions",
+            )
     for name in sorted(files - used):
         r.fail(
             bp / "pictures" / name,

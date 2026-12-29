@@ -106,6 +106,127 @@ class Blueprint(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(self.problems(), [])
 
+    def test_small_meter_layouts(self):
+        meters = []
+        for kind in ("battery", "network", "cpu", "ram", "gpu", "disk"):
+            widget = dict(id=kind, kind=kind, x=0, y=0, scale=1, opacity=1)
+            meters.append(widget)
+            self.layout["widgets"].append(widget)
+        for variant, width, height in (
+            ("mini", 176, 80),
+            ("tile", 80, 80),
+            ("chip", 176, 48),
+        ):
+            for widget in meters:
+                widget.update(variant=variant, width=width, height=height)
+                if widget["kind"] != "network":
+                    widget["meter"] = "pills" if variant == "tile" else "bar"
+            self.write()
+            self.assertEqual(self.problems(), [])
+        meters[0]["meter"] = "spark"
+        self.write()
+        self.assertFails("meter")
+        meters[0]["meter"] = "bar"
+        widget["device"] = "eth0"
+        self.write()
+        self.assertFails("device")
+
+    def test_native_canvas_dimensions(self):
+        weather = self.layout["widgets"][1]
+        weather.update(width=432, height=176)
+        self.write()
+        self.assertEqual(self.problems(), [])
+        weather["width"] = 1025
+        self.write()
+        self.assertFails("width")
+
+    def test_widget_style_on_several_kinds(self):
+        self.layout["widgets"][0].update(
+            style="mvkweb.mvks-paper/paper",
+            styleOptions={"sheet": "glass"},
+        )
+        self.layout["widgets"][1].update(style="mvkweb.mvks-paper/paper")
+        self.layout["widgets"][2].update(
+            style="alice.stickers-v2/inkStyle1",
+            styleOptions={"border": "thin", "grain": "fine"},
+        )
+        for kind in ("dial", "cpu", "note"):
+            self.layout["widgets"].append(
+                {
+                    "id": f"{kind}-1" if kind == "note" else kind,
+                    "kind": kind,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "scale": 1,
+                    "opacity": 1,
+                    "style": "mvkweb.mvks-paper/paper",
+                    "styleOptions": {"sheet": "tracing", "numbers": "quarters"},
+                }
+            )
+        self.write()
+        self.assertEqual(self.problems(), [])
+
+    def test_bad_widget_style_strings(self):
+        bad_values = [
+            "paper",
+            "mvkweb/paper",
+            "mvkweb.paper/",
+            "Mvkweb.mvks-paper/paper",
+            "mvkweb.mvks-paper/Paper",
+            "mvkweb.mvks-paper/my-paper",
+            "mvkweb.mvks-paper/paper/extra",
+            "-bad.plugin/paper",
+            "a" * 40 + ".b/paper",
+            "a." + "b" * 49 + "/paper",
+            "a.b/" + "c" * 25,
+            123,
+        ]
+        for bad in bad_values:
+            with self.subTest(style=bad):
+                self.layout["widgets"][0]["style"] = bad
+                self.write()
+                self.assertFails("widgets[0].style")
+
+    def test_bad_widget_style_options(self):
+        self.layout["widgets"][0]["style"] = "mvkweb.mvks-paper/paper"
+        bad_opts = [
+            "glass",
+            ["sheet"],
+            {"Sheet": "glass"},
+            {"sheet": "Glass"},
+            {"sheet": "my-glass"},
+            {"sheet": True},
+            {"sheet": None},
+            {"sheet": 1},
+            {"a" * 25: "glass"},
+            {"sheet": "a" * 25},
+        ]
+        for bad in bad_opts:
+            with self.subTest(styleOptions=bad):
+                self.layout["widgets"][0]["styleOptions"] = bad
+                self.write()
+                self.assertFails("widgets[0].styleOptions")
+
+    def test_widget_style_options_without_style(self):
+        for opts in ({"sheet": "glass"}, {}):
+            with self.subTest(styleOptions=opts):
+                self.layout["widgets"][0].pop("style", None)
+                self.layout["widgets"][0]["styleOptions"] = opts
+                self.write()
+                self.assertFails("styleOptions requires")
+
+    def test_widget_style_options_limit(self):
+        self.layout["widgets"][0]["style"] = "mvkweb.mvks-paper/paper"
+        self.layout["widgets"][0]["styleOptions"] = {
+            f"opt{i}": f"val{i}" for i in range(12)
+        }
+        self.write()
+        self.assertEqual(self.problems(), [])
+
+        self.layout["widgets"][0]["styleOptions"]["opt12"] = "val12"
+        self.write()
+        self.assertFails("more than 12 options")
+
     # ---- structure -------------------------------------------------------
     def test_code_file_rejected(self):
         (self.bp / "evil.qml").write_text("import QtQuick\nItem {}\n")
@@ -368,6 +489,27 @@ class Scope(unittest.TestCase):
                 for m in self.check("blueprints/a/x.json", "blueprints/b/x.json")
             )
         )
+
+
+class Index(unittest.TestCase):
+    def test_plugins_are_listed(self):
+        import build_index
+
+        widgets = [
+            {"kind": "gpu"},
+            {"style": "b.two/x"},
+            {"style": "a.one/y"},
+            {"style": "a.one/z"},
+            {"style": "a.one/y"},
+        ]
+        self.assertEqual(
+            build_index.plugins_used(widgets),
+            [
+                {"id": "a.one", "styles": ["y", "z"], "widgets": 3},
+                {"id": "b.two", "styles": ["x"], "widgets": 1},
+            ],
+        )
+        self.assertEqual(build_index.plugins_used([{"kind": "gpu"}]), [])
 
 
 class Repo(unittest.TestCase):
