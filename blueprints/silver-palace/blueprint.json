@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "silver-palace",
+  "name": "silver palace",
+  "description": "Silver palace wallpaper, with stickers and widgets",
+  "tags": [
+    "video"
+  ],
+  "minArctic": "0.1.0",
+  "ref": {
+    "w": 2464,
+    "h": 1348
+  }
+}

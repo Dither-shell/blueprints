@@ -27,9 +27,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install tools
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg
+          fi
           python -m pip install --quiet -r tools/requirements.txt
 
       - name: Files changed by this pull request
@@ -40,11 +44,11 @@ jobs:
       - name: Lint the tools
         run: ruff check tools && ruff format --check tools
 
-      - name: Validator self-tests
-        run: python -m unittest discover -s tools/tests
-
       - name: Validate the blueprint
         run: python tools/validate.py --changed changed.txt --github --report report.md
+
+      - name: Validator self-tests
+        run: python -m unittest discover -s tools/tests
 
       - name: Keep the report for the comment job
         if: always()
