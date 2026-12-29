@@ -112,7 +112,11 @@ class Blueprint(unittest.TestCase):
             widget = dict(id=kind, kind=kind, x=0, y=0, scale=1, opacity=1)
             meters.append(widget)
             self.layout["widgets"].append(widget)
-        for variant, width, height in (("mini", 176, 80), ("tile", 80, 80), ("chip", 176, 48)):
+        for variant, width, height in (
+            ("mini", 176, 80),
+            ("tile", 80, 80),
+            ("chip", 176, 48),
+        ):
             for widget in meters:
                 widget.update(variant=variant, width=width, height=height)
                 if widget["kind"] != "network":
@@ -213,7 +217,9 @@ class Blueprint(unittest.TestCase):
 
     def test_widget_style_options_limit(self):
         self.layout["widgets"][0]["style"] = "mvkweb.mvks-paper/paper"
-        self.layout["widgets"][0]["styleOptions"] = {f"opt{i}": f"val{i}" for i in range(12)}
+        self.layout["widgets"][0]["styleOptions"] = {
+            f"opt{i}": f"val{i}" for i in range(12)
+        }
         self.write()
         self.assertEqual(self.problems(), [])
 
@@ -488,11 +494,21 @@ class Scope(unittest.TestCase):
 class Index(unittest.TestCase):
     def test_plugins_are_listed(self):
         import build_index
-        widgets = [{"kind": "gpu"}, {"style": "b.two/x"}, {"style": "a.one/y"}, {"style": "a.one/z"}, {"style": "a.one/y"}]
-        self.assertEqual(build_index.plugins_used(widgets), [
-            {"id": "a.one", "styles": ["y", "z"], "widgets": 3},
-            {"id": "b.two", "styles": ["x"], "widgets": 1},
-        ])
+
+        widgets = [
+            {"kind": "gpu"},
+            {"style": "b.two/x"},
+            {"style": "a.one/y"},
+            {"style": "a.one/z"},
+            {"style": "a.one/y"},
+        ]
+        self.assertEqual(
+            build_index.plugins_used(widgets),
+            [
+                {"id": "a.one", "styles": ["y", "z"], "widgets": 3},
+                {"id": "b.two", "styles": ["x"], "widgets": 1},
+            ],
+        )
         self.assertEqual(build_index.plugins_used([{"kind": "gpu"}]), [])
 
 
