@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "arctic-paper",
+  "name": "Arctic Paper",
+  "description": "Arctic paper style plugins",
+  "tags": [],
+  "minArctic": "0.1.0",
+  "ref": {
+    "w": 1874,
+    "h": 933
+  }
+}

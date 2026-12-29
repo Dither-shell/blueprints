@@ -1,0 +1,40 @@
+{
+  "appearance": {
+    "accent": "mint",
+    "wallpaperColors": true
+  },
+  "frame": {
+    "enabled": true,
+    "thickness": 5,
+    "radius": 18,
+    "shadow": true
+  },
+  "notch": {
+    "reserve": true,
+    "clock24": true,
+    "seconds": false,
+    "motionTrail": true
+  },
+  "panel": {
+    "openDelay": 60,
+    "closeDelay": 0,
+    "bounce": 0.55,
+    "weather": true,
+    "media": true,
+    "system": true
+  },
+  "dock": {
+    "enabled": true,
+    "autoHide": false,
+    "previews": true,
+    "media": true
+  },
+  "osd": {
+    "enabled": true,
+    "fullscreen": true
+  },
+  "sidebar": {
+    "enabled": false,
+    "width": 52
+  }
+}
