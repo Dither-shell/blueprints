@@ -415,6 +415,33 @@ class Blueprint(unittest.TestCase):
         self.write()
         self.assertFails("appearance.accent is invalid")
 
+    def test_look_bar(self):
+        plugin = "mvkweb.mvks-paper/paper"
+        for notch in (
+            {"barStyle": "drift"},
+            {"barStyle": plugin},
+            {"barStyle": plugin, "barOptions": {}},
+            {"barStyle": plugin, "barOptions": {"edge": "framed"}},
+        ):
+            self.look["notch"] = notch
+            self.write()
+            self.assertEqual(self.problems(), [], notch)
+        for bad in ("neon", "", 4, None, ["drift"], "../x/paper", plugin + "\n"):
+            self.look["notch"] = {"barStyle": bad}
+            self.write()
+            self.assertFails("notch.barStyle is invalid")
+        for bad in ("framed", ["edge"], None):
+            self.look["notch"] = {"barStyle": plugin, "barOptions": bad}
+            self.write()
+            self.assertFails("notch.barOptions must be an object")
+        self.look["notch"] = {"barStyle": plugin, "barOptions": {"edge": "a b"}}
+        self.write()
+        self.assertFails("notch.barOptions.edge must use short ids")
+        for notch in ({"barOptions": {}}, {"barStyle": "drift", "barOptions": {}}):
+            self.look["notch"] = notch
+            self.write()
+            self.assertFails("notch.barOptions requires a plugin's notch.barStyle")
+
     def test_look_backend_setting(self):
         self.look["weather"] = {"location": "Paris"}
         self.write()
@@ -510,6 +537,17 @@ class Index(unittest.TestCase):
             ],
         )
         self.assertEqual(build_index.plugins_used([{"kind": "gpu"}]), [])
+        look = {"notch": {"barStyle": "a.one/z"}}
+        self.assertEqual(
+            build_index.plugins_used([], look),
+            [{"id": "a.one", "styles": [], "widgets": 0, "bar": "z"}],
+        )
+        self.assertEqual(
+            build_index.plugins_used([{"style": "a.one/y"}], look),
+            [{"id": "a.one", "styles": ["y"], "widgets": 1, "bar": "z"}],
+        )
+        for own in ({}, {"notch": {}}, {"notch": {"barStyle": "drift"}}):
+            self.assertEqual(build_index.plugins_used([], own), [])
 
 
 class Repo(unittest.TestCase):

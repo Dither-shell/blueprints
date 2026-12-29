@@ -57,6 +57,11 @@ All files are checked by magic bytes and decoded (`Pillow` for images,
   `frame`, `notch`, `panel`, `dock`, `osd`, `sidebar`). Personal or backend
   settings (pinned apps, weather location, notes, to-do text, paths, tokens)
   are forbidden.
+  `notch.barStyle` is the top bar: one of Arctic's own (`bars` in
+  `schema/catalog.json`) or a plugin's `<plugin id>/<style id>`, then with its
+  choices in `notch.barOptions`. The plugin is listed in the index like one
+  that draws widgets, with `bar` set to the style id. Leave `barStyle` out to
+  keep the bar people have.
 
 ## Privacy & security
 

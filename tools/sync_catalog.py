@@ -79,7 +79,7 @@ const load = (file, names) => {
     return out;
 };
 const p = load("/modules/background/Placement.js", ["catalog"]);
-const b = load("/modules/background/Blueprint.js", ["spec", "accents"]);
+const b = load("/modules/background/Blueprint.js", ["spec", "accents", "barStyles"]);
 console.log(JSON.stringify({
     kinds: p.catalog.map(c => ({
         id: c.id,
@@ -89,6 +89,7 @@ console.log(JSON.stringify({
     })),
     look: b.spec,
     accents: b.accents,
+    bars: b.barStyles,
 }));
 """
 
