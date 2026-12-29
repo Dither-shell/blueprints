@@ -35,6 +35,20 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def plugins_used(widgets: list) -> list[dict]:
+    """Plugins the styles come from, so Arctic can say so before anything is applied."""
+    used: dict[str, dict] = {}
+    for w in widgets:
+        if "style" not in w:
+            continue
+        pid, style = w["style"].split("/")
+        entry = used.setdefault(pid, {"id": pid, "styles": [], "widgets": 0})
+        entry["widgets"] += 1
+        if style not in entry["styles"]:
+            entry["styles"].append(style)
+    return [used[k] for k in sorted(used)]
+
+
 def build(authors: dict) -> dict:
     entries = []
     for bp in sorted(p for p in (ROOT / "blueprints").iterdir() if p.is_dir()):
@@ -64,6 +78,9 @@ def build(authors: dict) -> dict:
                 "files": files,
             }
         )
+        plugins = plugins_used(layout["widgets"])
+        if plugins:
+            entries[-1]["plugins"] = plugins
     return {"format": FORMAT, "blueprints": entries}
 
 
