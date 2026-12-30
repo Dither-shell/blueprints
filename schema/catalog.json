@@ -452,7 +452,9 @@
       "reserve": "b",
       "clock24": "b",
       "seconds": "b",
-      "motionTrail": "b"
+      "motionTrail": "b",
+      "barStyle": "bar",
+      "barOptions": "options"
     },
     "panel": {
       "openDelay": "n:0:1000",
@@ -482,5 +484,16 @@
     "frost",
     "mint",
     "rose"
+  ],
+  "bars": [
+    "pills",
+    "solid",
+    "notch",
+    "twin",
+    "full",
+    "drift",
+    "ink",
+    "glass",
+    "aurora"
   ]
 }

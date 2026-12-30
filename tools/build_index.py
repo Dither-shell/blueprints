@@ -35,7 +35,7 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def plugins_used(widgets: list) -> list[dict]:
+def plugins_used(widgets: list, look: dict | None = None) -> list[dict]:
     """Plugins the styles come from, so Arctic can say so before anything is applied."""
     used: dict[str, dict] = {}
     for w in widgets:
@@ -46,6 +46,11 @@ def plugins_used(widgets: list) -> list[dict]:
         entry["widgets"] += 1
         if style not in entry["styles"]:
             entry["styles"].append(style)
+    # The top bar can come from a plugin too, also when no widget does.
+    bar = (look or {}).get("notch", {}).get("barStyle", "")
+    if "/" in bar:
+        pid, style = bar.split("/")
+        used.setdefault(pid, {"id": pid, "styles": [], "widgets": 0})["bar"] = style
     return [used[k] for k in sorted(used)]
 
 
@@ -54,6 +59,12 @@ def build(authors: dict) -> dict:
     for bp in sorted(p for p in (ROOT / "blueprints").iterdir() if p.is_dir()):
         meta = json.loads((bp / "blueprint.json").read_text(encoding="utf-8"))
         layout = json.loads((bp / "layout.json").read_text(encoding="utf-8"))
+        look_file = bp / "look.json"
+        look = (
+            json.loads(look_file.read_text(encoding="utf-8"))
+            if look_file.exists()
+            else {}
+        )
         files = {}
         for f in sorted(bp.rglob("*")):
             if f.is_file():
@@ -78,7 +89,7 @@ def build(authors: dict) -> dict:
                 "files": files,
             }
         )
-        plugins = plugins_used(layout["widgets"])
+        plugins = plugins_used(layout["widgets"], look)
         if plugins:
             entries[-1]["plugins"] = plugins
     return {"format": FORMAT, "blueprints": entries}

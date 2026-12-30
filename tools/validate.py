@@ -445,6 +445,27 @@ def check_look(bp: Path, r: Result) -> None:
                 ok = isinstance(value, bool)
             elif rule == "accent":
                 ok = value in CATALOG["accents"]
+            elif rule == "bar":
+                ok = isinstance(value, str) and (
+                    value in CATALOG["bars"] or STYLE_KEY_RE.match(value) is not None
+                )
+                if not ok:
+                    r.fail(
+                        path,
+                        f"{where} is invalid",
+                        f"use {', '.join(CATALOG['bars'])}, or a plugin's '<plugin id>/<style id>'",
+                    )
+                    continue
+            elif rule == "options":
+                check_field(path, "style-options", value, r, where, set())
+                bar = values.get("barStyle")
+                if not isinstance(bar, str) or "/" not in bar:
+                    r.fail(
+                        path,
+                        f"{where} requires a plugin's {section}.barStyle",
+                        "only a plugin's bar has choices; remove it",
+                    )
+                continue
             elif rule.startswith("n:"):
                 _, lo, hi = rule.split(":")
                 ok = is_num(value) and float(lo) <= value <= float(hi)
