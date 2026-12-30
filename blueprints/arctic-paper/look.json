@@ -13,7 +13,9 @@
     "reserve": true,
     "clock24": true,
     "seconds": false,
-    "motionTrail": true
+    "motionTrail": true,
+    "barStyle": "mvkweb.mvks-paper/paper",
+    "barOptions": {}
   },
   "panel": {
     "openDelay": 60,
