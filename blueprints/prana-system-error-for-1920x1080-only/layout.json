@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "ref": {
+    "w": 1874,
+    "h": 933
+  },
+  "widgets": [
+    {
+      "id": "globe",
+      "kind": "globe",
+      "x": 0,
+      "y": 1,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "wide",
+      "spin": true,
+      "sunlit": true,
+      "home": false,
+      "glass": "rim",
+      "style": "mvkweb.mvks-paper/paper",
+      "styleOptions": {
+        "edge": "framed",
+        "sheet": "solid"
+      },
+      "globeInk": "accent"
+    },
+    {
+      "id": "cpu",
+      "kind": "cpu",
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "compact",
+      "glass": "rim",
+      "style": "mvkweb.mvks-paper/paper",
+      "styleOptions": {
+        "edge": "framed",
+        "sheet": "solid"
+      }
+    },
+    {
+      "id": "ram",
+      "kind": "ram",
+      "x": 0,
+      "y": 0.7157490396927016,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "card",
+      "glass": "soft",
+      "style": "mvkweb.mvks-paper/paper",
+      "styleOptions": {
+        "edge": "framed",
+        "sheet": "solid"
+      }
+    },
+    {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "x": 0.7125607071692561,
+      "y": 1,
+      "scale": 1.1501985776760888,
+      "opacity": 1,
+      "variant": "lines",
+      "style": "mvkweb.mvks-paper/paper",
+      "styleOptions": {
+        "edge": "uneven",
+        "sheet": "solid"
+      },
+      "textOnly": true,
+      "lyricStyle": "pixel"
+    },
+    {
+      "id": "calendar",
+      "kind": "calendar",
+      "x": 1,
+      "y": 1,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "month",
+      "haze": true,
+      "dither": true,
+      "glass": "rim",
+      "style": "mvkweb.mvks-paper/paper",
+      "styleOptions": {
+        "edge": "uneven",
+        "sheet": "solid"
+      },
+      "width": 360,
+      "height": 248
+    },
+    {
+      "id": "disk",
+      "kind": "disk",
+      "x": 0.9998057347113216,
+      "y": 0.6875768757687577,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "parts",
+      "glass": "soft",
+      "style": "mvkweb.mvks-paper/paper",
+      "styleOptions": {
+        "edge": "uneven",
+        "sheet": "solid"
+      }
+    },
+    {
+      "id": "pixel",
+      "kind": "pixel",
+      "x": 0.9916377963697698,
+      "y": 0.17037702116887626,
+      "scale": 0.5,
+      "opacity": 0.69,
+      "variant": "row",
+      "date": true,
+      "dither": true,
+      "shadow": true,
+      "clockFont": "pixel",
+      "clockTone": "accent"
+    },
+    {
+      "id": "dial",
+      "kind": "dial",
+      "x": 1,
+      "y": 0,
+      "scale": 0.913770053475936,
+      "opacity": 0.3,
+      "face": "dither"
+    },
+    {
+      "id": "date",
+      "kind": "date",
+      "x": 1,
+      "y": 0.45876542642996926,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "day",
+      "dither": true,
+      "bar": true
+    }
+  ]
+}

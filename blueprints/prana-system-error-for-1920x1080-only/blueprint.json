@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "prana-system-error-for-1920x1080-only",
+  "name": "prana system error (for 1920x1080 only )",
+  "description": "idk so dont ask",
+  "tags": [
+    "video"
+  ],
+  "minArctic": "0.1.0",
+  "ref": {
+    "w": 1874,
+    "h": 933
+  }
+}
