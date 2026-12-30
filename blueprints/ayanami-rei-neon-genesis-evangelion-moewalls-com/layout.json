@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "ref": {
+    "w": 1824,
+    "h": 988
+  },
+  "widgets": [
+    {
+      "id": "dial",
+      "kind": "dial",
+      "x": 1,
+      "y": 0.5470004332048474,
+      "scale": 0.6921364985163204,
+      "opacity": 1,
+      "face": "dither"
+    },
+    {
+      "id": "cover",
+      "kind": "cover",
+      "x": 0.05295752586027766,
+      "y": 1,
+      "scale": 0.7562601152074373,
+      "opacity": 1,
+      "variant": "strip",
+      "caption": true,
+      "controls": true
+    },
+    {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "x": 0.2725505083219144,
+      "y": 0.9273279683246571,
+      "scale": 0.6921364985163204,
+      "opacity": 1,
+      "variant": "lines",
+      "textOnly": true,
+      "lyricStyle": "pixel"
+    },
+    {
+      "id": "sticker-my32bt5ajy",
+      "kind": "sticker",
+      "x": 0.02805104890299364,
+      "y": 1,
+      "scale": 0.5,
+      "opacity": 1,
+      "source": "pictures/bro.png",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "rim": "none",
+      "tilt": 0,
+      "corner": 0,
+      "shadow": false,
+      "flip": false,
+      "look": "photo"
+    },
+    {
+      "id": "note-my32ci42i6",
+      "kind": "note",
+      "x": 0.013089696362880111,
+      "y": 0.04896944062390621,
+      "scale": 0.8195039306520006,
+      "opacity": 1,
+      "variant": "board"
+    },
+    {
+      "id": "date",
+      "kind": "date",
+      "x": 1,
+      "y": 0,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "day",
+      "dither": true,
+      "bar": true
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "x": 0.02972972972972973,
+      "y": 0.8385167464114832,
+      "scale": 1,
+      "opacity": 1,
+      "variant": "split",
+      "sky": true
+    },
+    {
+      "id": "prompt",
+      "kind": "prompt",
+      "x": 0.014344262295081968,
+      "y": 0.5830457574879482,
+      "scale": 1,
+      "opacity": 1
+    },
+    {
+      "id": "sticker-my32b4pxyf",
+      "kind": "sticker",
+      "x": 0.18511904761904763,
+      "y": 0.6541095890410958,
+      "scale": 1,
+      "opacity": 1,
+      "source": "pictures/hmp.png",
+      "outline": 0,
+      "dithered": true,
+      "ink": "light",
+      "rim": "none",
+      "tilt": 15,
+      "corner": 0,
+      "shadow": false,
+      "flip": false,
+      "look": "photo",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "id": "network",
+      "kind": "network",
+      "x": 0.013671875,
+      "y": 0.3899709062639874,
+      "scale": 1,
+      "opacity": 0.92,
+      "variant": "slim"
+    },
+    {
+      "id": "globe",
+      "kind": "globe",
+      "x": 0.03202604128375663,
+      "y": 0.16256203662089866,
+      "scale": 0.6921364985163204,
+      "opacity": 0.3,
+      "variant": "clear",
+      "spin": true,
+      "sunlit": true,
+      "home": false,
+      "globeInk": "accent"
+    }
+  ]
+}
