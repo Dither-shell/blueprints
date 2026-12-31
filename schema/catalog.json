@@ -20,7 +20,10 @@
         "row",
         "stack",
         "tall",
-        "poster"
+        "poster",
+        "compact",
+        "mini",
+        "chip"
       ],
       "toggles": [
         "date",
@@ -43,7 +46,10 @@
       "variants": [
         "day",
         "strip",
-        "week"
+        "week",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "dither",
@@ -63,7 +69,10 @@
       "variants": [
         "lines",
         "player",
-        "quote"
+        "quote",
+        "compact",
+        "mini",
+        "chip"
       ],
       "toggles": [],
       "fields": {
@@ -81,7 +90,11 @@
       "multi": false,
       "variants": [
         "turntable",
-        "jewel"
+        "jewel",
+        "compact",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
@@ -98,7 +111,11 @@
       "variants": [
         "art",
         "strip",
-        "poster"
+        "poster",
+        "compact",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "caption",
@@ -119,7 +136,11 @@
         "forecast",
         "wide",
         "split",
-        "compact"
+        "compact",
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "sky"
@@ -138,7 +159,11 @@
       "variants": [
         "month",
         "wide",
-        "clear"
+        "clear",
+        "compact",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "haze",
@@ -158,7 +183,12 @@
       "variants": [
         "globe",
         "clear",
-        "wide"
+        "wide",
+        "compact",
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "spin",
@@ -202,6 +232,7 @@
         "card",
         "wide",
         "compact",
+        "slim",
         "mini",
         "tile",
         "chip"
@@ -310,7 +341,9 @@
       "multi": true,
       "variants": [
         "board",
-        "compact"
+        "compact",
+        "mini",
+        "chip"
       ],
       "toggles": [],
       "fields": {
@@ -327,7 +360,10 @@
       "variants": [
         "list",
         "glance",
-        "compact"
+        "compact",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
@@ -343,7 +379,11 @@
       "multi": false,
       "variants": [
         "card",
-        "compact"
+        "compact",
+        "slim",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [],
       "fields": {
@@ -357,7 +397,12 @@
     {
       "id": "prompt",
       "multi": false,
-      "variants": [],
+      "variants": [
+        "card",
+        "compact",
+        "slim",
+        "mini"
+      ],
       "toggles": [],
       "fields": {
         "width": "int:1:1024",
@@ -374,7 +419,11 @@
         "card",
         "banner",
         "strip",
-        "badge"
+        "badge",
+        "compact",
+        "mini",
+        "tile",
+        "chip"
       ],
       "toggles": [
         "banner",
